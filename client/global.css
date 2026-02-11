@@ -1,0 +1,965 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+   */
+  :root {
+    /* Quiz-specific colors */
+    --primary: 204 73% 81%;
+    --primary-hover: 205 28% 63%;
+    --primary-light: 206 85% 92%;
+
+    /* Text colors */
+    --text-dark: 0 0% 0%;
+    --text-body: 197 25% 27%;
+    --text-muted: 207 18% 41%;
+    --text-secondary: 205 16% 56%;
+
+    /* Background colors */
+    --bg-main: 0 0% 96%;
+    --bg-card: 0 0% 100%;
+    --bg-card-hover: 210 50% 98%;
+    --bg-card-active: 204 73% 81%;
+
+    /* Border colors */
+    --border: 217 33% 91%;
+    --border-focus: 207 18% 41%;
+    --border-active: 204 73% 81%;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+    /* Spacing */
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+
+    /* Container */
+    --container-max-width: 800px;
+    --container-padding: 40px;
+
+    /* Cards */
+    --card-padding: 20px;
+    --card-gap: 16px;
+    --card-radius: 12px;
+
+    /* Radius */
+    --radius: 0.5rem;
+
+    /* Default tailwind colors */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    @apply bg-bg-main text-text-body;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+}
+
+@layer components {
+  /* Quiz Container */
+  .quiz-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: hsl(var(--bg-main));
+    padding: var(--space-xl) var(--container-padding);
+  }
+
+  .quiz-content {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* Progress Bar */
+  .progress-wrapper {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .progress-track {
+    height: 6px;
+    background: hsl(var(--border));
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: var(--space-lg);
+    position: relative;
+  }
+
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--primary-hover)) 100%
+    );
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .progress-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    animation: shimmer 2s infinite;
+  }
+
+  .progress-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: hsl(var(--text-muted));
+  }
+
+  /* Question Screen */
+  .question-wrapper {
+    padding: var(--space-xl) 0;
+  }
+
+  .question-text {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: hsl(var(--text-dark));
+    letter-spacing: -0.01em;
+    margin-bottom: var(--space-lg);
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+  }
+
+  /* Choices Grid */
+  .choices-grid {
+    display: grid;
+    gap: var(--card-gap);
+    margin-top: var(--space-xl);
+  }
+
+  /* Choice Card */
+  .choice-card {
+    background: hsl(var(--bg-card));
+    border: 2px solid hsl(var(--border));
+    border-radius: var(--card-radius);
+    padding: var(--card-padding);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 70px;
+  }
+
+  .choice-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(169, 206, 244, 0.1),
+      transparent
+    );
+    transition: left 0.5s;
+  }
+
+  .choice-card:hover:not(:disabled) {
+    border-color: hsl(var(--primary));
+    background: hsl(var(--bg-card-hover));
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+  }
+
+  .choice-card:hover:not(:disabled)::before {
+    left: 100%;
+  }
+
+  .choice-card.selected {
+    background: hsl(var(--bg-card-active));
+    border-color: hsl(var(--primary));
+    animation: pulse-select 0.4s ease-in-out;
+  }
+
+  .choice-card:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .choice-text {
+    font-size: 16px;
+    font-weight: 400;
+    color: hsl(var(--text-body));
+    flex: 1;
+  }
+
+  .checkmark {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 24px;
+    height: 24px;
+    background: hsl(var(--primary-hover));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Feedback Message */
+  .feedback-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    font-style: italic;
+    backdrop-filter: blur(10px);
+    animation: fade-in-out 2s ease-in-out;
+    z-index: 1000;
+    white-space: nowrap;
+    max-width: 90%;
+  }
+
+  /* Analyzing Screen */
+  .analyzing-screen {
+    text-align: center;
+    padding: var(--space-3xl) var(--space-lg);
+  }
+
+  .analyzing-screen h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: var(--space-lg);
+    color: hsl(var(--text-dark));
+  }
+
+  .loading-dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: var(--space-xl);
+  }
+
+  .loading-dots span {
+    width: 12px;
+    height: 12px;
+    background: hsl(var(--primary));
+    border-radius: 50%;
+    animation: bounce-dots 1.4s infinite ease-in-out both;
+  }
+
+  .loading-dots span:nth-child(1) {
+    animation-delay: -0.32s;
+  }
+
+  .loading-dots span:nth-child(2) {
+    animation-delay: -0.16s;
+  }
+
+  .progress-circle {
+    width: 80px;
+    height: 80px;
+    margin: var(--space-xl) auto;
+    border: 4px solid hsl(var(--border));
+    border-top-color: hsl(var(--primary));
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  .transition-message {
+    font-size: 16px;
+    font-weight: 400;
+    color: hsl(var(--text-body));
+    margin-top: var(--space-lg);
+  }
+
+  /* Resume Prompt */
+  .resume-prompt {
+    background: hsl(var(--bg-card));
+    border: 2px solid hsl(var(--border));
+    border-radius: var(--card-radius);
+    padding: var(--space-2xl);
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .resume-prompt h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: hsl(var(--text-dark));
+    margin-bottom: var(--space-md);
+  }
+
+  .resume-prompt p {
+    font-size: 16px;
+    color: hsl(var(--text-body));
+    margin-bottom: var(--space-xl);
+  }
+
+  .resume-actions {
+    display: flex;
+    gap: var(--space-md);
+    justify-content: center;
+  }
+
+  /* Button Styles */
+  .btn-primary,
+  .btn-secondary {
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    font-size: 14px;
+  }
+
+  .btn-primary {
+    background: hsl(var(--primary));
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: hsl(var(--primary-hover));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn-secondary {
+    background: hsl(var(--bg-card-hover));
+    color: hsl(var(--text-body));
+    border: 2px solid hsl(var(--border));
+  }
+
+  .btn-secondary:hover {
+    border-color: hsl(var(--primary));
+    transform: translateY(-2px);
+  }
+
+  /* Results Screen */
+  /* Step Transition */
+  .step-transition {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    padding: var(--space-3xl);
+  }
+
+  .icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    margin-bottom: var(--space-xl);
+  }
+
+  .transition-label {
+    font-size: 18px;
+    font-weight: 600;
+    color: hsl(var(--text-muted));
+    margin-bottom: var(--space-lg);
+    text-align: center;
+  }
+
+  .loading-dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .loading-dots span {
+    width: 8px;
+    height: 8px;
+    background: hsl(var(--primary));
+    border-radius: 50%;
+    opacity: 0.6;
+  }
+
+  /* Icon wrapper background glow */
+  .icon-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    background: radial-gradient(
+      circle,
+      hsl(var(--primary-light)) 0%,
+      transparent 70%
+    );
+    opacity: 0.3;
+    animation: pulse-bg 2s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  @keyframes pulse-bg {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.2;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.4;
+    }
+  }
+
+  /* ============================================
+     ICON ANIMATIONS - ULTRA FLUIDES
+     ============================================ */
+
+  /* 1. PULSE GLOW - Ampoule qui s'allume */
+  .animation-pulse-glow {
+    animation: pulse-glow 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      transform: scale(1);
+      filter: drop-shadow(0 0 0px rgba(245, 158, 11, 0));
+    }
+    50% {
+      transform: scale(1.1);
+      filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.8));
+    }
+  }
+
+  /* 2. EXPAND ROTATE - Cible qui tourne et grandit */
+  .animation-expand-rotate {
+    animation: expand-rotate 2s ease-in-out infinite;
+  }
+
+  @keyframes expand-rotate {
+    0% {
+      transform: scale(0.9) rotate(0deg);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1.15) rotate(180deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0.9) rotate(360deg);
+      opacity: 0.7;
+    }
+  }
+
+  /* 3. TICK TOCK - Horloge qui balance */
+  .animation-tick-tock {
+    animation: tick-tock 1s ease-in-out infinite;
+    transform-origin: 50% 30%;
+  }
+
+  @keyframes tick-tock {
+    0%,
+    100% {
+      transform: rotate(-10deg);
+    }
+    50% {
+      transform: rotate(10deg);
+    }
+  }
+
+  /* 4. SHAKE FADE - Alerte qui tremble */
+  .animation-shake-fade {
+    animation: shake-fade 0.8s ease-in-out infinite;
+  }
+
+  @keyframes shake-fade {
+    0%,
+    100% {
+      transform: translateX(0) scale(1);
+      opacity: 1;
+    }
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+      transform: translateX(-3px) scale(1.05);
+    }
+    20%,
+    40%,
+    60%,
+    80% {
+      transform: translateX(3px) scale(1.05);
+    }
+    50% {
+      opacity: 0.8;
+    }
+  }
+
+  /* 5. BOUNCE CONNECT - Personnages qui rebondissent */
+  .animation-bounce-connect {
+    animation: bounce-connect 1.2s ease-in-out infinite;
+  }
+
+  @keyframes bounce-connect {
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+    }
+    25% {
+      transform: translateY(-15px) scale(1.1);
+    }
+    50% {
+      transform: translateY(0) scale(0.95);
+    }
+    75% {
+      transform: translateY(-8px) scale(1.05);
+    }
+  }
+
+  /* 6. WAVE UP - Graphique qui ondule vers le haut */
+  .animation-wave-up {
+    animation: wave-up 1.5s ease-in-out infinite;
+  }
+
+  @keyframes wave-up {
+    0%,
+    100% {
+      transform: translateY(0) scaleY(1);
+    }
+    25% {
+      transform: translateY(-10px) scaleY(1.1);
+    }
+    50% {
+      transform: translateY(5px) scaleY(0.9);
+    }
+    75% {
+      transform: translateY(-5px) scaleY(1.05);
+    }
+  }
+
+  /* 7. FLIP PAGES - Calendrier qui tourne ses pages */
+  .animation-flip-pages {
+    animation: flip-pages 1.8s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+
+  @keyframes flip-pages {
+    0%,
+    100% {
+      transform: rotateY(0deg) scale(1);
+    }
+    25% {
+      transform: rotateY(90deg) scale(0.9);
+    }
+    50% {
+      transform: rotateY(180deg) scale(1.1);
+    }
+    75% {
+      transform: rotateY(270deg) scale(0.9);
+    }
+  }
+
+  /* 8. BOOK OPEN - Livre qui s'ouvre */
+  .animation-book-open {
+    animation: book-open 2s ease-in-out infinite;
+    transform-origin: 50% 50%;
+  }
+
+  @keyframes book-open {
+    0%,
+    100% {
+      transform: perspective(400px) rotateY(0deg) scale(1);
+    }
+    50% {
+      transform: perspective(400px) rotateY(180deg) scale(1.2);
+    }
+  }
+
+  /* 9. COIN FLIP - Pièce qui tourne */
+  .animation-coin-flip {
+    animation: coin-flip 1.6s ease-in-out infinite;
+    transform-style: preserve-3d;
+  }
+
+  @keyframes coin-flip {
+    0% {
+      transform: rotateY(0deg) translateY(0);
+    }
+    25% {
+      transform: rotateY(90deg) translateY(-10px);
+    }
+    50% {
+      transform: rotateY(180deg) translateY(0);
+    }
+    75% {
+      transform: rotateY(270deg) translateY(-10px);
+    }
+    100% {
+      transform: rotateY(360deg) translateY(0);
+    }
+  }
+
+  /* 10. SPARKLE BURST - Étincelles qui explosent */
+  .animation-sparkle-burst {
+    animation: sparkle-burst 1.5s ease-in-out infinite;
+  }
+
+  @keyframes sparkle-burst {
+    0%,
+    100% {
+      transform: scale(1) rotate(0deg);
+      filter: drop-shadow(0 0 0px rgba(169, 206, 244, 0));
+    }
+    50% {
+      transform: scale(1.3) rotate(180deg);
+      filter: drop-shadow(0 0 30px rgba(169, 206, 244, 1));
+    }
+  }
+
+  /* Results Container */
+  .results-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--space-2xl) 0;
+  }
+
+  .results-header {
+    text-align: center;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .results-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: hsl(var(--text-dark));
+    margin-bottom: var(--space-md);
+  }
+
+  .results-header p {
+    font-size: 16px;
+    color: hsl(var(--text-body));
+    line-height: 1.6;
+  }
+
+  .score-section {
+    background: hsl(var(--bg-card));
+    border: 2px solid hsl(var(--border-active));
+    border-radius: var(--card-radius);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .score-section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: hsl(var(--text-dark));
+    margin-bottom: var(--space-lg);
+  }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .score-item {
+    background: hsl(var(--bg-main));
+    border-radius: 8px;
+    padding: var(--space-md);
+    text-align: center;
+  }
+
+  .score-item-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: hsl(var(--text-muted));
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .score-item-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: hsl(var(--primary));
+  }
+
+  .insight-section {
+    background: hsl(var(--primary-light));
+    border-radius: var(--card-radius);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .insight-section h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: hsl(var(--text-dark));
+    margin-bottom: var(--space-md);
+  }
+
+  .insight-section p {
+    font-size: 15px;
+    color: hsl(var(--text-body));
+    line-height: 1.6;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .quiz-container {
+    padding: var(--space-lg) var(--space-xl);
+  }
+
+  .question-text {
+    font-size: 22px;
+  }
+
+  .choices-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .quiz-container {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .progress-wrapper {
+    margin-bottom: var(--space-lg);
+  }
+
+  .question-text {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  .choices-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    margin-top: var(--space-lg);
+  }
+
+  .choice-card {
+    min-height: 60px;
+    padding: 16px;
+  }
+
+  .choice-text {
+    font-size: 15px;
+  }
+
+  .choice-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .feedback-message {
+    font-size: 14px;
+    padding: 12px 16px;
+  }
+
+  .resume-prompt {
+    padding: var(--space-xl);
+  }
+
+  .resume-actions {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+  }
+
+  /* Step Transition Mobile */
+  .step-transition {
+    min-height: 300px;
+    padding: var(--space-xl);
+  }
+
+  .icon-wrapper {
+    width: 90px;
+    height: 90px;
+  }
+
+  .icon-wrapper svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .transition-label {
+    font-size: 16px;
+  }
+
+  /* Simplified animations on mobile */
+  .animation-flip-pages,
+  .animation-book-open,
+  .animation-coin-flip {
+    animation-duration: 1s;
+  }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .icon-wrapper {
+      animation: none !important;
+    }
+
+    .icon-wrapper::before {
+      animation: simple-fade 1.5s ease-in-out infinite;
+    }
+
+    @keyframes simple-fade {
+      0%,
+      100% {
+        opacity: 0.7;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+  }
+}
+
+@media (max-width: 375px) {
+  .quiz-container {
+    padding: var(--space-md);
+  }
+
+  .question-text {
+    font-size: 18px;
+  }
+
+  .choice-card {
+    padding: 14px;
+  }
+
+  .analyzing-screen {
+    padding: var(--space-2xl) var(--space-md);
+  }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .quiz-container {
+    padding: var(--space-md);
+  }
+
+  .question-wrapper {
+    margin-bottom: var(--space-md);
+  }
+
+  .progress-wrapper {
+    margin-bottom: var(--space-md);
+  }
+}
