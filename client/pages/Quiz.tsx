@@ -1,6 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import StepTransition from "../components/StepTransition";
+import LottieAnimation from "../components/LottieAnimation";
+import successAnimation from "../animations/success.json";
+import loadingAnimation from "../animations/loading.json";
+import confettiAnimation from "../animations/confetti.json";
+import thinkingAnimation from "../animations/thinking.json";
 import {
   QUESTIONS,
   PROFILE_TITLES,
@@ -45,42 +50,91 @@ const ChoiceCard: React.FC<{
   disabled: boolean;
   isSelected: boolean;
 }> = ({ choice, index, onSelect, disabled, isSelected }) => {
+  const [isHovering, setIsHovering] = useState(false);
+  
   return (
     <motion.div
       className={`choice-card ${isSelected ? "selected" : ""}`}
       onClick={() => !disabled && onSelect()}
+      onMouseEnter={() => !disabled && setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
       whileHover={
         !disabled
           ? {
-              y: -4,
-              scale: 1.02,
-              boxShadow: "0 8px 24px rgba(0, 0, 0, 0.12)",
+              y: -6,
+              scale: 1.03,
+              boxShadow: "0 12px 32px rgba(0, 0, 0, 0.15)",
+              transition: {
+                type: "spring",
+                stiffness: 400,
+                damping: 20,
+              },
             }
           : {}
       }
-      whileTap={!disabled ? { scale: 0.98 } : {}}
+      whileTap={!disabled ? { scale: 0.97, y: -2 } : {}}
       disabled={disabled}
-    >
-      <span className="choice-text">{choice.text}</span>
-      <motion.span
-        className="checkmark"
-        initial={{ scale: 0, opacity: 0 }}
-        animate={
-          isSelected
-            ? {
-                scale: 1,
-                opacity: 1,
-                transition: {
-                  type: "spring",
-                  stiffness: 500,
-                  damping: 15,
-                },
-              }
-            : {}
+      initial={{ opacity: 0, x: -20 }}
+      animate={{ 
+        opacity: 1, 
+        x: 0,
+        transition: {
+          delay: index * 0.1,
+          type: "spring",
+          stiffness: 300,
         }
-      >
-        ✓
-      </motion.span>
+      }}
+    >
+      <motion.div
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          background: "linear-gradient(90deg, transparent, rgba(169, 206, 244, 0.15), transparent)",
+          pointerEvents: "none",
+          borderRadius: "var(--card-radius)",
+        }}
+        initial={{ x: "-100%" }}
+        animate={isHovering && !disabled ? { x: "100%" } : { x: "-100%" }}
+        transition={{
+          duration: 0.6,
+          ease: "easeInOut",
+        }}
+      />
+      <span className="choice-text">{choice.text}</span>
+      <AnimatePresence>
+        {isSelected && (
+          <motion.div
+            style={{
+              position: "absolute",
+              top: "12px",
+              right: "12px",
+              width: "32px",
+              height: "32px",
+            }}
+            initial={{ scale: 0, rotate: -180 }}
+            animate={{
+              scale: 1,
+              rotate: 0,
+              transition: {
+                type: "spring",
+                stiffness: 500,
+                damping: 15,
+              },
+            }}
+            exit={{ scale: 0, rotate: 180 }}
+          >
+            <LottieAnimation
+              animationData={successAnimation}
+              loop={false}
+              width="100%"
+              height="100%"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 };
@@ -322,11 +376,13 @@ const AnalyzingScreen: React.FC<{ profile: any }> = ({ profile }) => {
     "analyzing"
   );
   const [displayMessage, setDisplayMessage] = useState("");
+  const [showConfetti, setShowConfetti] = useState(false);
 
   useEffect(() => {
-    // Phase 1: Analyse (2 secondes)
+    // Phase 1: Analyse (2.5 secondes)
     const timer1 = setTimeout(() => {
       setPhase("transition");
+      setShowConfetti(true);
 
       const message =
         profile.urgencyScore > 70
@@ -334,9 +390,9 @@ const AnalyzingScreen: React.FC<{ profile: any }> = ({ profile }) => {
           : "Calcul de votre plan personnalisé...";
 
       setDisplayMessage(message);
-    }, 2000);
+    }, 2500);
 
-    // Phase 2: Message de transition (1.5 secondes), then redirect
+    // Phase 2: Message de transition (2 secondes), then redirect
     const timer2 = setTimeout(() => {
       // Save profile to localStorage
       localStorage.setItem("quiz_result", JSON.stringify(profile));
@@ -344,7 +400,7 @@ const AnalyzingScreen: React.FC<{ profile: any }> = ({ profile }) => {
 
       // Redirect to results
       window.location.href = "/results";
-    }, 3500);
+    }, 4500);
 
     return () => {
       clearTimeout(timer1);
@@ -355,30 +411,128 @@ const AnalyzingScreen: React.FC<{ profile: any }> = ({ profile }) => {
   return (
     <motion.div
       className="analyzing-screen"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.9 }}
+      transition={{
+        type: "spring",
+        stiffness: 300,
+        damping: 20,
+      }}
     >
       {phase === "analyzing" && (
-        <>
-          <h2>Analyse de votre profil...</h2>
-          <div className="progress-circle"></div>
-          <div className="loading-dots">
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
-        </>
-      )}
-
-      {phase === "transition" && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
         >
-          <h2>{PROFILE_TITLES[profile.primaryProfile]}</h2>
-          <p className="transition-message">{displayMessage}</p>
+          <h2>Analyse de votre profil...</h2>
+          <motion.div
+            style={{ margin: "var(--space-xl) auto", maxWidth: "200px" }}
+            animate={{
+              scale: [1, 1.05, 1],
+              transition: {
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              },
+            }}
+          >
+            <LottieAnimation
+              animationData={thinkingAnimation}
+              loop={true}
+              width="200px"
+              height="200px"
+            />
+          </motion.div>
+          <div className="loading-dots">
+            <motion.span
+              animate={{
+                y: [-5, 5, -5],
+                opacity: [1, 0.5, 1],
+              }}
+              transition={{
+                duration: 1,
+                repeat: Infinity,
+                delay: 0,
+              }}
+            />
+            <motion.span
+              animate={{
+                y: [-5, 5, -5],
+                opacity: [1, 0.5, 1],
+              }}
+              transition={{
+                duration: 1,
+                repeat: Infinity,
+                delay: 0.2,
+              }}
+            />
+            <motion.span
+              animate={{
+                y: [-5, 5, -5],
+                opacity: [1, 0.5, 1],
+              }}
+              transition={{
+                duration: 1,
+                repeat: Infinity,
+                delay: 0.4,
+              }}
+            />
+          </div>
         </motion.div>
+      )}
+
+      {phase === "transition" && (
+        <>
+          {showConfetti && (
+            <motion.div
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                pointerEvents: "none",
+                zIndex: 10,
+              }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.3 }}
+            >
+              <LottieAnimation
+                animationData={confettiAnimation}
+                loop={true}
+                width="100%"
+                height="100%"
+              />
+            </motion.div>
+          )}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{
+              type: "spring",
+              stiffness: 400,
+              damping: 20,
+            }}
+            style={{ position: "relative", zIndex: 20 }}
+          >
+            <motion.h2
+              animate={{
+                scale: [1, 1.05, 1],
+              }}
+              transition={{
+                duration: 1.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              {PROFILE_TITLES[profile.primaryProfile]}
+            </motion.h2>
+            <p className="transition-message">{displayMessage}</p>
+          </motion.div>
+        </>
       )}
     </motion.div>
   );
@@ -559,14 +713,16 @@ export default function QuizPage() {
   const percentage = (currentStep / 10) * 100;
 
   return (
-    <div className="quiz-container">
-      {currentStep <= 10 && !showTransition && (
-        <ProgressBar
-          current={currentStep}
-          total={10}
-          percentage={percentage}
-        />
-      )}
+    <>
+      <AnimatedBackground />
+      <div className="quiz-container" style={{ position: "relative", zIndex: 1 }}>
+        {currentStep <= 10 && !showTransition && (
+          <ProgressBar
+            current={currentStep}
+            total={10}
+            percentage={percentage}
+          />
+        )}
 
       <div className="quiz-content">
         <AnimatePresence mode="wait">
@@ -594,5 +750,6 @@ export default function QuizPage() {
         </AnimatePresence>
       </div>
     </div>
+    </>
   );
 }
